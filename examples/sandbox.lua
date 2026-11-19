@@ -51,9 +51,7 @@ end
 local function get_element_cell_color(i, j)
     local cell = grid[i][j]
 
-    if cell == EMPTY then
-        return BLACK
-    elseif cell == FIRE then
+    if cell == FIRE then
         local strength = fire_strength[i][j]
 
         if strength > max_fire_strength * 0.7 then
@@ -85,7 +83,7 @@ end
 local function update_sand(i, j)
     -- if the cell just below is empty / water / acid, move down
     -- else, check the cells at the bottom left and bottom right
-    if grid[i][j + 1] == EMPTY or grid[i][j + 1] == WATER or grid[i][i + 1] == ACID then
+    if grid[i][j + 1] == EMPTY or grid[i][j + 1] == WATER or grid[i][j + 1] == ACID then
         grid_swap(i, j, i, j + 1)
         return
     end
@@ -192,9 +190,7 @@ local function update_acid(i, j)
                 if next_i >= 1 and next_i <= cols
                     and next_j >= 1 and next_j <= rows
                     and grid[next_i][next_j] == WOOD then
-                    wood_neighbors[#wood_neighbors + 1] = {
-                        next_i, next_j
-                    }
+                    wood_neighbors[#wood_neighbors + 1] = { next_i, next_j }
                 end
             end
         end
@@ -202,8 +198,7 @@ local function update_acid(i, j)
 
     if #wood_neighbors > 0 then
         local target = rnd(wood_neighbors)
-        grid[i][j] = EMPTY
-        grid[target[1]][target[2]] = ACID
+        grid[target[1]][target[2]] = EMPTY
         return
     end
 
@@ -213,7 +208,6 @@ local function update_acid(i, j)
     end
 
     local next_i = i + rnd({ -1, 1 })
-
     if next_i >= 1 and next_i <= cols
         and grid[next_i][j] == EMPTY then
         grid_swap(i, j, next_i, j)
@@ -248,7 +242,7 @@ local function draw_grid()
     for i = 1, cols do
         for j = 1, rows do
             local particle = grid[i][j]
-            if particle ~= 0 then
+            if particle ~= nil and particle ~= 0 then
                 draw_cell(i, j, CELL_TYPE_ELEMENT, get_element_cell_color(i, j))
             end
         end
@@ -286,7 +280,7 @@ local function create_cursor()
             if self.j < 1 then self.j = 1 end
             if self.j > rows then self.j = rows end
 
-            if selected_element ~= nil and self.j < rows then
+            if selected_element ~= nil and self.j <= rows then
                 if grid[self.i][self.j] == EMPTY or
                     (selected_element == FIRE and grid[self.i][self.j] == WATER) then
                     grid[self.i][self.j] = selected_element

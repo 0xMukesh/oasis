@@ -24,3 +24,4 @@
 - [ ] Support for hot-reloading catridges while developing
 - [ ] Implement a command to auto-generate the Lua type definitions (`.d.lua`)
 - [ ] Add support for a Lisp-like lanaguage
+- [ ] Making a nonogram game using Oasis ([Why Racket is so fun w/ Alexis King](https://www.youtube.com/watch?v=LwpnwQGNC9Q))

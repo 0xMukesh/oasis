@@ -54,7 +54,6 @@ let render title ~scale ~runtime ~cart =
     );
 
     begin_drawing ();
-    clear_background RLColor.black;
 
     R.call_draw vm;
     update_pixels ();
