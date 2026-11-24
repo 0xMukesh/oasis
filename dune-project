@@ -23,8 +23,6 @@
   ocaml
   raylib
   ocaml-lua
-  ppx_deriving
-  (ocaml-lsp-server :with-dev-setup)
-  (ocamlformat :with-dev-setup))
+  ppx_deriving)
  (tags
-  ("fantasy-console" "raylib")))
+  (fantasy-console raylib)))
